@@ -1,0 +1,639 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Motion & Tactile Craft Tokens */
+  --ease-out-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -16px rgba(2, 6, 23, 0.72);
+  --shadow-elevated: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 20px 44px -18px rgba(2, 6, 23, 0.85);
+
+  /* DataRain Variables */
+  --dr-bg-0: #020308;
+  --dr-bg-1: #05070d;
+  --dr-bg-2: #0a1020;
+  --dr-calm: #22e6ff;
+  --dr-mid: #38bdf8;
+  --dr-hot: #0ea5e9;
+  --dr-core: #eafcff;
+  --dr-vignette: 0.62;
+  --dr-grain: 0.05;
+  --dr-bloom-blur: 10px;
+  --dr-bloom-opacity: 0.7;
+}
+
+@keyframes dr-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* DataRain Component styles */
+.dr-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--dr-bg-0, #020308);
+  animation: dr-fade-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dr-root--contained {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  background: transparent;
+}
+
+.dr-bloom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: blur(var(--dr-bloom-blur, 10px));
+  opacity: var(--dr-bloom-opacity, 0.7);
+  mix-blend-mode: screen;
+}
+
+.dr-main {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dr-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(2, 3, 8, var(--dr-vignette, 0.62)) 100%);
+}
+
+.dr-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--dr-grain, 0.05);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: #f1f5f9;
+    background-color: #0b0d12;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  /* Tactile physical press response (transform-only, GPU-accelerated) */
+  button:not(:disabled):not([data-runaway="true"]):active {
+    transform: scale(0.97);
+    transition: transform 90ms var(--ease-out-snappy);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button:not(:disabled):active {
+      transform: none !important;
+    }
+  }
+}
+
+.tabular-nums,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft layered depth for surface cards */
+main > section,
+main section > div {
+  transition: border-color 180ms var(--ease-out-snappy), box-shadow 220ms var(--ease-out-snappy);
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0d12;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f293d;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22d3ee;
+}
+
+@media print {
+  header, nav, .no-print, button, .modal-backdrop {
+    display: none !important;
+  }
+
+  body, main {
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* Barnaby 3D Mascot Mood Animations */
+@keyframes barnaby-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes barnaby-happy-bounce {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  45% { transform: translateY(-7px) scale(1.03); }
+  75% { transform: translateY(-2px) scale(0.99); }
+}
+
+@keyframes barnaby-sad-droop {
+  0%, 100% { transform: translateY(4px) rotate(-4deg); }
+  50% { transform: translateY(7px) rotate(-5.5deg); }
+}
+
+@keyframes barnaby-bored-slouch {
+  0%, 100% { transform: translateY(3px) rotate(6deg); }
+  50% { transform: translateY(5px) rotate(7.5deg); }
+}
+
+@keyframes barnaby-missed-spin {
+  0% { transform: translateY(0px) rotate(0deg) scale(1); }
+  30% { transform: translateY(-16px) rotate(180deg) scale(1.1); }
+  65% { transform: translateY(-8px) rotate(360deg) scale(1.08); }
+  100% { transform: translateY(0px) rotate(360deg) scale(1); }
+}
+
+@keyframes barnaby-annoyed-shake {
+  0%, 100% { transform: translateX(0px) rotate(0deg); }
+  15% { transform: translateX(-6px) rotate(-4deg); }
+  30% { transform: translateX(6px) rotate(4deg); }
+  45% { transform: translateX(-5px) rotate(-3deg); }
+  60% { transform: translateX(5px) rotate(3deg); }
+  75% { transform: translateX(-3px) rotate(-1.5deg); }
+}
+
+@keyframes barnaby-smug-tilt {
+  0%, 100% { transform: rotate(-3deg) translateY(-1px); }
+  50% { transform: rotate(-4.5deg) translateY(-3px); }
+}
+
+@keyframes barnaby-bubble-in {
+  0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+
+.barnaby-anim-neutral { animation: barnaby-float 4.2s ease-in-out infinite; }
+.barnaby-anim-happy { animation: barnaby-happy-bounce 2.2s ease-in-out infinite; }
+.barnaby-anim-sad { animation: barnaby-sad-droop 4.8s ease-in-out infinite; }
+.barnaby-anim-bored { animation: barnaby-bored-slouch 5.5s ease-in-out infinite; }
+.barnaby-anim-missed_you { animation: barnaby-missed-spin 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1, barnaby-happy-bounce 1.8s ease-in-out 1.1s infinite; }
+.barnaby-anim-annoyed { animation: barnaby-annoyed-shake 0.45s ease-in-out 3; }
+.barnaby-anim-smug { animation: barnaby-smug-tilt 3.4s ease-in-out infinite; }
+.barnaby-bubble-in { animation: barnaby-bubble-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .barnaby-anim-neutral,
+  .barnaby-anim-happy,
+  .barnaby-anim-sad,
+  .barnaby-anim-bored,
+  .barnaby-anim-missed_you,
+  .barnaby-anim-annoyed,
+  .barnaby-anim-smug,
+  .barnaby-bubble-in {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   TIME MACHINE GLOBAL SITE THEMES (1999 | 2010 | NOW | 2077)
+   Note: Zero purple gradients. Barnaby's 3D head uses [data-barnaby-preserve].
+   ============================================================================ */
+
+html[data-era] body,
+html[data-era] header,
+html[data-era] footer {
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-era] body,
+  html[data-era] header,
+  html[data-era] footer {
+    transition: none !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   ERA: 1999 — Retro Dial-Up / Phosphor Amber & Emerald CRT Workstation
+   ---------------------------------------------------------------------------- */
+html[data-era="1999"] {
+  --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --dr-bg-0: #04100d;
+  --dr-calm: #34d399;
+  --dr-mid: #fbbf24;
+  --dr-hot: #10b981;
+}
+
+html[data-era="1999"] body {
+  background-color: #061311 !important;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.22) 0px,
+    rgba(0, 0, 0, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  color: #e6fff5 !important;
+  font-family: var(--font-mono) !important;
+}
+
+html[data-era="1999"] ::-webkit-scrollbar-track { background: #061311; }
+html[data-era="1999"] ::-webkit-scrollbar-thumb { background: #2d7a6c; border-radius: 0px; }
+html[data-era="1999"] ::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+
+html[data-era="1999"] :where(section, article, header, footer, aside, button, input, select, textarea, .rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg):not([data-barnaby-preserve]):not([data-barnaby-preserve] *) {
+  border-radius: 2px !important;
+}
+
+html[data-era="1999"] header {
+  background-color: rgba(8, 28, 24, 0.96) !important;
+  border-bottom: 2px solid #fbbf24 !important;
+  box-shadow: 0 3px 0 rgba(251, 191, 36, 0.25);
+}
+
+html[data-era="1999"] .bg-\[\#0B0D12\],
+html[data-era="1999"] .bg-\[\#090B0F\],
+html[data-era="1999"] .bg-\[\#0B0E15\] {
+  background-color: transparent !important;
+}
+
+html[data-era="1999"] .bg-\[\#0D111A\],
+html[data-era="1999"] .bg-\[\#0E121A\],
+html[data-era="1999"] .bg-\[\#0e121b\],
+html[data-era="1999"] .bg-\[\#0f131c\],
+html[data-era="1999"] .bg-\[\#0F131C\]\/95,
+html[data-era="1999"] .bg-\[\#10141D\],
+html[data-era="1999"] .bg-\[\#10141D\]\/95,
+html[data-era="1999"] .bg-\[\#121620\],
+html[data-era="1999"] .bg-\[\#141a27\],
+html[data-era="1999"] .bg-\[\#141a27\]\/80,
+html[data-era="1999"] .bg-\[\#141a27\]\/60,
+html[data-era="1999"] .bg-\[\#141c2c\],
+html[data-era="1999"] .bg-\[\#151B27\],
+html[data-era="1999"] .bg-\[\#161b27\]\/60,
+html[data-era="1999"] .bg-\[\#161c28\],
+html[data-era="1999"] .bg-\[\#171d2b\],
+html[data-era="1999"] .bg-\[\#171d2b\]\/80,
+html[data-era="1999"] .bg-\[\#181e2b\],
+html[data-era="1999"] .bg-\[\#182030\],
+html[data-era="1999"] .bg-\[\#1a2030\],
+html[data-era="1999"] .bg-\[\#1a2233\],
+html[data-era="1999"] .bg-\[\#1e2638\],
+html[data-era="1999"] .bg-\[\#1f273a\],
+html[data-era="1999"] .bg-\[\#1f293d\] {
+  background-color: #0b221e !important;
+}
+
+html[data-era="1999"] .from-\[\#131722\],
+html[data-era="1999"] .from-\[\#1a2033\] {
+  --tw-gradient-from: #0d2b26 !important;
+}
+
+html[data-era="1999"] .to-\[\#0E1118\],
+html[data-era="1999"] .to-\[\#121620\] {
+  --tw-gradient-to: #071916 !important;
+}
+
+html[data-era="1999"] main section {
+  border-color: #2d7a6c !important;
+  box-shadow: 4px 4px 0 rgba(251, 191, 36, 0.22) !important;
+}
+
+html[data-era="1999"] h1,
+html[data-era="1999"] h2 {
+  color: #fde68a !important;
+  text-shadow: 1px 1px 0 rgba(16, 185, 129, 0.45);
+}
+
+/* ----------------------------------------------------------------------------
+   ERA: 2010 — Glossy Web 2.0 / Frutiger Aqua (Crisp High-Contrast Light Theme)
+   ---------------------------------------------------------------------------- */
+html[data-era="2010"] {
+  --dr-bg-0: #dbeafe;
+  --dr-calm: #0284c7;
+  --dr-mid: #38bdf8;
+  --dr-hot: #0369a1;
+}
+
+html[data-era="2010"] body {
+  background-color: #e4eef8 !important;
+  background-image:
+    radial-gradient(circle at 18% 10%, rgba(255, 255, 255, 0.9) 0%, transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(125, 211, 252, 0.35) 0%, transparent 42%),
+    linear-gradient(180deg, #dfeefb 0%, #eef5fc 55%, #d9e8f6 100%);
+  background-attachment: fixed;
+  color: #0f2438 !important;
+}
+
+html[data-era="2010"] ::-webkit-scrollbar-track { background: #e2edf8; }
+html[data-era="2010"] ::-webkit-scrollbar-thumb { background: #7ab3e0; border-radius: 9999px; }
+html[data-era="2010"] ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+
+html[data-era="2010"] header {
+  background: linear-gradient(180deg, #ffffff 0%, #e1effb 52%, #cfe4f7 100%) !important;
+  border-bottom: 1px solid #7ab3e0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 16px rgba(14, 116, 185, 0.14) !important;
+}
+
+html[data-era="2010"] header span.bg-clip-text {
+  background-image: linear-gradient(180deg, #0c4a6e 0%, #0284c7 100%) !important;
+}
+
+html[data-era="2010"] .bg-\[\#0B0D12\],
+html[data-era="2010"] .bg-\[\#090B0F\],
+html[data-era="2010"] .bg-\[\#0B0E15\],
+html[data-era="2010"] .bg-\[\#0B0D12\]\/90 {
+  background-color: transparent !important;
+}
+
+html[data-era="2010"] .bg-\[\#0D111A\],
+html[data-era="2010"] .bg-\[\#0E121A\],
+html[data-era="2010"] .bg-\[\#0e121b\],
+html[data-era="2010"] .bg-\[\#0f131c\],
+html[data-era="2010"] .bg-\[\#0F131C\]\/95,
+html[data-era="2010"] .bg-\[\#10141D\],
+html[data-era="2010"] .bg-\[\#10141D\]\/95,
+html[data-era="2010"] .bg-\[\#121620\],
+html[data-era="2010"] .bg-\[\#141a27\],
+html[data-era="2010"] .bg-\[\#141a27\]\/80,
+html[data-era="2010"] .bg-\[\#141a27\]\/60,
+html[data-era="2010"] .bg-\[\#141c2c\],
+html[data-era="2010"] .bg-\[\#151B27\],
+html[data-era="2010"] .bg-\[\#161b27\]\/60,
+html[data-era="2010"] .bg-\[\#161c28\],
+html[data-era="2010"] .bg-\[\#171d2b\],
+html[data-era="2010"] .bg-\[\#171d2b\]\/80,
+html[data-era="2010"] .bg-\[\#181e2b\],
+html[data-era="2010"] .bg-\[\#182030\],
+html[data-era="2010"] .bg-\[\#1a2030\],
+html[data-era="2010"] .bg-\[\#1a2233\],
+html[data-era="2010"] .bg-\[\#1e2638\],
+html[data-era="2010"] .bg-\[\#1f273a\],
+html[data-era="2010"] .bg-\[\#1f293d\],
+html[data-era="2010"] .bg-slate-950,
+html[data-era="2010"] .bg-slate-900 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 14px rgba(14, 116, 185, 0.08);
+}
+
+html[data-era="2010"] .bg-\[\#0e111a\]\/50,
+html[data-era="2010"] .bg-\[\#0e111a\]\/90,
+html[data-era="2010"] .bg-\[\#10141e\]\/50,
+html[data-era="2010"] .bg-slate-800\/40,
+html[data-era="2010"] .bg-slate-800\/60,
+html[data-era="2010"] .bg-slate-800\/80,
+html[data-era="2010"] .bg-slate-800\/90,
+html[data-era="2010"] .bg-slate-800 {
+  background-color: #e8f2fc !important;
+}
+
+html[data-era="2010"] .from-\[\#131722\],
+html[data-era="2010"] .from-\[\#1a2033\] {
+  --tw-gradient-from: #ffffff !important;
+}
+
+html[data-era="2010"] .to-\[\#0E1118\],
+html[data-era="2010"] .to-\[\#121620\] {
+  --tw-gradient-to: #dcedfb !important;
+}
+
+html[data-era="2010"] main section,
+html[data-era="2010"] footer {
+  border-color: #93c5fd !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 24px rgba(2, 132, 199, 0.12) !important;
+}
+
+/* Crisp dark borders -> sky blue glass borders */
+html[data-era="2010"] [class*="border-slate-800"],
+html[data-era="2010"] [class*="border-slate-700"] {
+  border-color: #a8cbee !important;
+}
+
+/* High-contrast navy ink for text on bright Web 2.0 surfaces */
+html[data-era="2010"] .text-white:not([data-barnaby-preserve] *):not(.bg-cyan-500):not(.bg-cyan-600):not(.bg-blue-600):not(.bg-sky-500):not(.bg-sky-600):not(.bg-emerald-600):not(.bg-emerald-500):not(.bg-red-600):not(.bg-rose-600):not(.bg-amber-600):not([class*="from-cyan-"]):not([class*="from-sky-"]):not([class*="from-blue-"]):not([class*="from-emerald-"]):not([class*="from-red-"]):not([class*="from-rose-"]):not([class*="from-amber-"]) {
+  color: #0f2438 !important;
+}
+
+html[data-era="2010"] .text-slate-100:not([data-barnaby-preserve] *),
+html[data-era="2010"] .text-slate-200:not([data-barnaby-preserve] *) {
+  color: #0f2438 !important;
+}
+
+html[data-era="2010"] .text-slate-300:not([data-barnaby-preserve] *) {
+  color: #1e3a5f !important;
+}
+
+html[data-era="2010"] .text-slate-400:not([data-barnaby-preserve] *) {
+  color: #334e68 !important;
+}
+
+html[data-era="2010"] .text-slate-500:not([data-barnaby-preserve] *) {
+  color: #4b647d !important;
+}
+
+html[data-era="2010"] .text-cyan-400:not([data-barnaby-preserve] *),
+html[data-era="2010"] .text-cyan-300:not([data-barnaby-preserve] *) {
+  color: #0369a1 !important;
+}
+
+html[data-era="2010"] .text-amber-300:not([data-barnaby-preserve] *),
+html[data-era="2010"] .text-amber-400:not([data-barnaby-preserve] *) {
+  color: #b45309 !important;
+}
+
+html[data-era="2010"] .text-emerald-300:not([data-barnaby-preserve] *),
+html[data-era="2010"] .text-emerald-400:not([data-barnaby-preserve] *) {
+  color: #047857 !important;
+}
+
+html[data-era="2010"] footer {
+  background-color: rgba(235, 245, 255, 0.95) !important;
+}
+
+/* Keep icons inside solid bright buttons white */
+html[data-era="2010"] button.bg-cyan-500 *,
+html[data-era="2010"] button.bg-cyan-600 *,
+html[data-era="2010"] button.bg-blue-600 *,
+html[data-era="2010"] button.bg-sky-500 *,
+html[data-era="2010"] button.bg-sky-600 *,
+html[data-era="2010"] button.bg-emerald-600 *,
+html[data-era="2010"] button.bg-red-600 *,
+html[data-era="2010"] button.bg-rose-600 *,
+html[data-era="2010"] button[class*="from-cyan-"] *,
+html[data-era="2010"] button[class*="from-blue-"] *,
+html[data-era="2010"] button[class*="from-sky-"] * {
+  color: #ffffff !important;
+}
+
+html[data-era="2010"] button.bg-cyan-500,
+html[data-era="2010"] button.bg-cyan-600,
+html[data-era="2010"] button.bg-blue-600,
+html[data-era="2010"] button.bg-sky-500,
+html[data-era="2010"] button.bg-sky-600,
+html[data-era="2010"] button.bg-emerald-600,
+html[data-era="2010"] button.bg-red-600,
+html[data-era="2010"] button.bg-rose-600 {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 10px rgba(2, 132, 199, 0.25);
+}
+
+html[data-era="2010"] [data-barnaby-preserve="true"] {
+  color: #f1f5f9;
+}
+
+/* Keep bottom-left switcher crisp in 2010 mode */
+html[data-era="2010"] [aria-label="Theme and Time Machine Era Switcher"] {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: #7ab3e0 !important;
+}
+html[data-era="2010"] [aria-label="Theme and Time Machine Era Switcher"] button:not([aria-pressed="true"]),
+html[data-era="2010"] [aria-label="Theme and Time Machine Era Switcher"] span {
+  color: #1e3a5f !important;
+}
+html[data-era="2010"] [aria-label="Theme and Time Machine Era Switcher"] button[aria-pressed="true"] {
+  color: #ffffff !important;
+}
+
+/* Keep Barnaby speech bubble crisp in 2010 mode */
+html[data-era="2010"] .barnaby-bubble-in {
+  background-color: rgba(255, 255, 255, 0.97) !important;
+  color: #0f2438 !important;
+  border-color: #7ab3e0 !important;
+}
+html[data-era="2010"] .barnaby-bubble-in .text-\[\#E8D6B5\] {
+  color: #0369a1 !important;
+}
+html[data-era="2010"] [data-barnaby-preserve="true"].bg-\[\#0B0D12\]\/90 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: #7ab3e0 !important;
+}
+
+/* ----------------------------------------------------------------------------
+   ERA: 2077 — Cybernetic Neural-Link HUD (Obsidian + Electric Cyan & Coral)
+   ---------------------------------------------------------------------------- */
+html[data-era="2077"] {
+  --dr-bg-0: #02070c;
+  --dr-calm: #00f0ff;
+  --dr-mid: #06b6d4;
+  --dr-hot: #ff3b6b;
+}
+
+html[data-era="2077"] body {
+  background-color: #02070c !important;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: #e6fbff !important;
+}
+
+html[data-era="2077"] ::-webkit-scrollbar-track { background: #02070c; }
+html[data-era="2077"] ::-webkit-scrollbar-thumb { background: #00a3b5; border-radius: 2px; }
+html[data-era="2077"] ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+
+html[data-era="2077"] :where(section, article, button, input, select, textarea, .rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg):not([data-barnaby-preserve]):not([data-barnaby-preserve] *) {
+  border-radius: 4px !important;
+}
+
+html[data-era="2077"] header {
+  background-color: rgba(2, 10, 18, 0.94) !important;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.45) !important;
+  box-shadow: 0 2px 24px rgba(0, 240, 255, 0.14);
+}
+
+html[data-era="2077"] .bg-\[\#0B0D12\],
+html[data-era="2077"] .bg-\[\#090B0F\],
+html[data-era="2077"] .bg-\[\#0B0E15\] {
+  background-color: transparent !important;
+}
+
+html[data-era="2077"] .bg-\[\#0D111A\],
+html[data-era="2077"] .bg-\[\#0E121A\],
+html[data-era="2077"] .bg-\[\#0e121b\],
+html[data-era="2077"] .bg-\[\#0f131c\],
+html[data-era="2077"] .bg-\[\#0F131C\]\/95,
+html[data-era="2077"] .bg-\[\#10141D\],
+html[data-era="2077"] .bg-\[\#10141D\]\/95,
+html[data-era="2077"] .bg-\[\#121620\],
+html[data-era="2077"] .bg-\[\#141a27\],
+html[data-era="2077"] .bg-\[\#141a27\]\/80,
+html[data-era="2077"] .bg-\[\#141a27\]\/60,
+html[data-era="2077"] .bg-\[\#141c2c\],
+html[data-era="2077"] .bg-\[\#151B27\],
+html[data-era="2077"] .bg-\[\#161b27\]\/60,
+html[data-era="2077"] .bg-\[\#161c28\],
+html[data-era="2077"] .bg-\[\#171d2b\],
+html[data-era="2077"] .bg-\[\#171d2b\]\/80,
+html[data-era="2077"] .bg-\[\#181e2b\],
+html[data-era="2077"] .bg-\[\#182030\],
+html[data-era="2077"] .bg-\[\#1a2030\],
+html[data-era="2077"] .bg-\[\#1a2233\],
+html[data-era="2077"] .bg-\[\#1e2638\],
+html[data-era="2077"] .bg-\[\#1f273a\],
+html[data-era="2077"] .bg-\[\#1f293d\] {
+  background-color: rgba(5, 19, 29, 0.9) !important;
+}
+
+html[data-era="2077"] .from-\[\#131722\],
+html[data-era="2077"] .from-\[\#1a2033\] {
+  --tw-gradient-from: #061c29 !important;
+}
+
+html[data-era="2077"] .to-\[\#0E1118\],
+html[data-era="2077"] .to-\[\#121620\] {
+  --tw-gradient-to: #030e16 !important;
+}
+
+html[data-era="2077"] main section {
+  border-color: rgba(0, 240, 255, 0.35) !important;
+  box-shadow: 0 0 28px rgba(0, 240, 255, 0.08), inset 0 1px 0 rgba(0, 240, 255, 0.25) !important;
+}
+
+html[data-era="2077"] h1,
+html[data-era="2077"] h2 {
+  color: #8af7ff !important;
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.32);
+  letter-spacing: 0.015em;
+}
+

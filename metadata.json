@@ -1,0 +1,8 @@
+{
+  "name": "SkillGap Engine - Market Demand & Career Roadmap Detector",
+  "description": "Interactive market trend analyzer and skill gap detector with concentric pie chart visualizer, custom competency assessor, personalized learning roadmap exporter, and Supabase profile persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
